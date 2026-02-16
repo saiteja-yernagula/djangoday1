@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+{% comment %} <h1>hello {{name}}</h1> {% endcomment %}
+{% comment %} <p>{{name.city }} {{name.age }}</p> {% endcomment %}
+{% comment %} <p>{{name}}</p> {% endcomment %}
+{% comment %} {%for i in name%}
+<p>{{i}}</p>
+{% endfor %} {% endcomment %}
+
+{% comment %} 
+{%for i in name%}
+<p>{{i.name}}</p>
+
+
+
+{% if i.age >= 18 %}
+    Eligible
+    <p style='color:green'>{{i.age}}</p>
+
+{% else %}
+    Not Eligible
+    <p style='color:red'>{{i.age}}</p>
+{% endif %}
+
+
+
+{% endfor %} {% endcomment %}
+
+
+<h2>Search Student</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="student_name">
+    <button type="submit">Search</button>
+</form>
+
+<p>{{ result }}</p>
+
+</body>
+</html>
